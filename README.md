@@ -1,25 +1,42 @@
 # 浙江理工大学 · 下沙校区
 
-[**下载 Blender 工程**](https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/download/v1.0.0/ZSTU-Xiasha.blend)　·　[版本与校验](https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/tag/v1.0.0)　·　[29 个摄影机位](GALLERY.md)　·　[素材来源](CREDITS.md)
+[**下载 Blender 工程**](#下载与打开)　·　[版本与校验](https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/tag/v1.0.0)　·　[29 个摄影机位](GALLERY.md)　·　[素材来源](CREDITS.md)
 
-![中轴视角，图书馆弧形立面与世纪广场圆形花坛、三角铺装](library.jpg)
+![中轴视角，图书馆弧形立面与世纪广场红石圆台、三角铺装](library.jpg)
 
 **Zhejiang Sci-Tech University, Xiasha Campus · Hangzhou**  
 一座可以直接打开、拆看和修改的三维校园。沿南门中轴去图书馆，穿过二号楼的庭院，或从蓝色跑道上方看东看台的六个大字。工程保留四季航线，也可以单独选择一处建筑出图。
 
-## 打开工程
+## 下载与打开
 
-1. 下载 Release 附件 [ZSTU-Xiasha.blend](https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/download/v1.0.0/ZSTU-Xiasha.blend)（约 550 MiB）。GitHub 自动生成的源码压缩包只含脚本、更新数据、文档与预览，完整场景在这个附件中。
-2. 用 **Blender 4.4** 打开。113 张贴图已打包，工程没有音轨，无需启用自动执行或安装插件。在 Blender 的文本编辑器里可以找到《使用说明》和《01_单帧机位索引》。
-3. 主相机使用 **88 秒、60 帧/秒** 的四季动画，默认停在第 1908 帧。按小键盘 **0** 查看当前镜头。视口简化了部分植被与石块，渲染请用 Cycles。
-4. 要看局部，展开 **57 · 建筑摄影机位**，选中如 **定帧 12 · 万人体育场东看台 F1695**，将鼠标放回 3D 视图，按 **Ctrl + 小键盘 0**，跳到第 **1695** 帧，按 **F12**。切回航线时对 **环校航拍 · 四季 88 秒** 作同样的相机切换。
+**Windows**　[下载源码 ZIP](https://github.com/wangmiao520/ZSTU-Xiasha-Campus/archive/refs/tags/v1.0.0.zip)，解压到可写文件夹后双击 [Download.cmd](Download.cmd)。工具优先调用默认安装位置的 Blender 4.4 自带 Python，也支持已安装的 Python 3.9+ 和 `py` 启动器。
+
+**macOS、Linux 或已安装 Python 的 Windows**　只需[下载 download.py](https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/download/v1.0.0/download.py)。在保存脚本的文件夹中运行 `python3 download.py`，Windows 可用 `py -3 download.py`。脚本只用 Python 标准库。
+
+工具会从本项目的 GitHub Release 下载 19 个分卷，逐卷检查 SHA-256，写成一个 **ZSTU-Xiasha.blend**（约 453 MiB）。中断后重跑即可复用已通过校验的部分。它会保留已有的同名工程。源码包里有脚本、重建数据和预览图，完整场景需要另行下载。
+
+<details>
+<summary>已手动下载分卷，或希望自行合并</summary>
+
+将 [Release 附件](https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/tag/v1.0.0) 中的 `ZSTU.blend.001` 至 `ZSTU.blend.019` 放在同一空目录，保留原文件名。这些分卷是按编号切开的原始字节，不能单独用 Blender 打开。
+
+- 将 `download.py` 放入同一目录，运行 `python3 download.py --offline`，Windows 使用 `py -3 download.py --offline`。可用 `--parts 目录` 指定分卷位置，`--output 目录` 指定工程保存位置。
+- 也可以用支持二进制拼接的工具按 001 至 019 的顺序合并，合并前确认当前目录没有同名工程。最终大小应为 **474,580,433 字节**。整包及各卷的 SHA-256 见 [SHA256SUMS](SHA256SUMS)。
+
+</details>
+
+1. 用 **Blender 4.4** 打开生成的 `ZSTU-Xiasha.blend`。113 张贴图已打包，工程没有音轨，无需启用自动执行或安装插件。在 Blender 的文本编辑器里可以找到《使用说明》和《01_单帧机位索引》。
+2. 主相机使用 **88 秒、60 帧/秒** 的四季动画，默认停在第 1908 帧。按小键盘 **0** 查看当前镜头。视口简化了部分植被与石块，渲染请用 Cycles。
+3. 要看局部，展开 **57 · 建筑摄影机位**，选中如 **定帧 12 · 万人体育场东看台 F1695**，将鼠标放回 3D 视图，按 **Ctrl + 小键盘 0**，跳到第 **1695** 帧，按 **F12**。切回航线时对 **环校航拍 · 四季 88 秒** 作同样的相机切换。
 
 > 独立制作的非官方模型。部分尺度、内景、座位排布、风雨球场用途、屋面设备和周边环境按可见资料推定。二号楼门厅楼梯略向一侧调整，为原航线留出空间。在建项目表现参考影像中的施工阶段，不代表实时进度。请勿用于测量、导航或工程设计。
 
 ## 从广场到运动区
 
-| 二号楼 · 西门厅与教学楼 | 二号楼 · 弧形夹层和内廊 |
+| 世纪广场 · 中轴铺装 | 国旗前的红石圆台 · 校标 |
 | --- | --- |
+| [![南侧三角形与北侧圆台的位置](plaza.jpg)](plaza.jpg) | [![红石中嵌入深色校标，面向图书馆台阶](emblem.jpg)](emblem.jpg) |
+| **二号楼 · 西门厅与教学楼** | **二号楼 · 弧形夹层和内廊** |
 | [![二号楼西入口外观](building2.jpg)](building2.jpg) | [![门厅内景](lobby.jpg)](lobby.jpg) |
 | **尚＋产教融合大楼 · 主楼与裙房** | **东西风雨球场 · 北田径场** |
 | [![尚＋大楼](shang.jpg)](shang.jpg) | [![风雨球场和北田径场](courts.jpg)](courts.jpg) |
@@ -64,4 +81,4 @@ blender --background --factory-startup --disable-autoexec ZSTU-Xiasha.blend --py
 
 原创场景和预览图按 [CC BY 4.0](MODEL-LICENSE.md) 开放，代码按 [MIT](LICENSE) 开放。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，采用 ODbL 1.0。Poly Haven 与 ambientCG 资产为 CC0，部分字形轮廓来自 Noto Sans CJK SC。校名、标志及其他第三方权益归各自权利人。完整署名与参考链接见 [CREDITS.md](CREDITS.md)。
 
-下载附件的 SHA-256 见 [SHA256SUMS](SHA256SUMS)。
+工程与分卷的 SHA-256 见 [SHA256SUMS](SHA256SUMS)。

@@ -125,6 +125,99 @@ def privet():
                 link.default_value = (r * 0.264, g * 1.514, b * 0.878, 1.0)
 
 
+def zstu_inlay(cy, stone_z, width=3.01, north=True):
+    """Five dark stone inserts only. The spaces between strokes are the original pavement."""
+    from campus_core import g
+    from mathutils.geometry import tessellate_polygon
+
+    # Local cubic outlines. The insignia faces viewers coming down the library steps.
+    # The inner mark is part of the depicted building, see CREDITS.md for rights.
+    outlines = [
+        [
+            (123.55, 108.65),
+            (157.5, 82.8, 209.5, 75.35, 244.8, 94.15),
+            (277.95, 111.0, 285.75, 146.75, 254.0, 180.35),
+            (230.9, 204.19, 187.0, 220.65, 151.6, 220.1),
+            (126.45, 220.0, 121.73, 216.5, 132.55, 204.15),
+            (201.5, 124.15),
+            (203.75, 121.7, 204.4, 121.4, 207.57, 121.4),
+            (234.69, 121.4),
+            (168.78, 197.15),
+            (217.77, 193.06, 258.36, 163.86, 257.05, 135.15),
+            (255.44, 95.35, 187.33, 82.94, 135.15, 112.33),
+        ],
+        [
+            (104.25, 127.44),
+            (104.96, 130.73, 106.23, 133.22, 107.95, 135.35),
+            (92.72, 160.85, 104.79, 185.13, 133.35, 194.15),
+            (132.92, 195.07),
+            (100.31, 186.88, 85.94, 156.26, 104.25, 127.44),
+        ],
+        [
+            (105.38, 103.54),
+            (126.5, 116.47, 157.86, 122.36, 199.18, 121.96),
+            (184.65, 137.97),
+            (143.8, 136.11, 101.66, 123.55, 105.38, 103.54),
+        ],
+        [
+            (107.16, 120.12),
+            (121.69, 133.45, 152.5, 139.98, 180.64, 141.96),
+            (167.94, 156.26),
+            (134.39, 152.67, 104.91, 138.67, 107.16, 120.12),
+        ],
+        [
+            (111.19, 139.97),
+            (124.64, 151.78, 145.7, 156.83, 164.68, 159.43),
+            (154.08, 171.73),
+            (133.65, 167.37, 110.19, 155.31, 111.19, 139.97),
+        ],
+    ]
+    scale = width / 177.65 * (-1 if north else 1)
+    for segments in outlines:
+        xy = [segments[0]]
+        for cmd in segments[1:]:
+            if len(cmd) == 2:
+                xy.append(cmd)
+                continue
+            a, b, c, d = xy[-1], cmd[:2], cmd[2:4], cmd[4:6]
+            steps_n = max(6, ceil((hypot(b[0]-a[0], b[1]-a[1]) +
+                                   hypot(c[0]-b[0], c[1]-b[1]) +
+                                   hypot(d[0]-c[0], d[1]-c[1])) / 2.3))
+            for j in range(1, steps_n + 1):
+                t = j / steps_n
+                s = 1 - t
+                xy.append(tuple(s**3*a[k] + 3*s*s*t*b[k] + 3*s*t*t*c[k] + t**3*d[k] for k in range(2)))
+        if xy[-1] == xy[0]:
+            xy.pop()
+        pts = [Vector(((x-185)*scale, (152-y)*scale, 0.0)) for x, y in xy]
+        if sum(pts[i-1].cross(p).z for i,p in enumerate(pts)) < 0:
+            pts.reverse()
+        n = len(pts)
+        # Use connected faces and a narrow dressed arris instead of a decal or a white disc.
+        inset = []
+        for i, p in enumerate(pts):
+            a = (p-pts[i-1]).normalized()
+            b = (pts[(i+1)%n]-p).normalized()
+            m = a + b
+            inset.append(p + Vector((-m.y, m.x, 0.0)) * (0.0018/max(0.28, 1+a.dot(b))))
+        verts = [(p.x, p.y+cy, z) for row,z in ((pts,stone_z-0.001), (pts,stone_z+0.0009),
+                                                (inset,stone_z+0.0025)) for p in row]
+        faces = []
+        for k, row in ((0,pts),(2*n,inset)):
+            tris = tessellate_polygon([row])
+            assert len(tris) == n - 2
+            for tri in tris:
+                a,b,c = tri
+                if ((row[b]-row[a]).cross(row[c]-row[a]).z > 0) != bool(k):
+                    b,c = c,b
+                faces.append((a+k,b+k,c+k))
+        for k in (0,n):
+            for i in range(n):
+                a, b = k+i, k+(i+1)%n
+                faces.append((a,b,b+n,a+n))
+        g.add([v for p in verts for v in p], [i for f in faces for i in f], [len(f) for f in faces], DK)
+
+
 def plaza():
     privet()
     old = get("世纪广场 | 同心")
@@ -271,10 +364,7 @@ def plaza():
         cyl(0, cy, 0.744, 2.018, 0.005, "舞台 · 浅红", 72)
         for r, w in [(1.709, 0.094), (2.117, 0.056)]:
             ring(0, cy, 0.751, r, w, 0, "舞台 · 深红", n=72)
-        ring(0, cy, 0.754, 1.174, 0.322, 0, DK, pi * 0.359, pi * 1.892, 54)
-        poly(
-            [(-0.66, cy - 0.997), (0.244, cy + 0.826), (0.864, cy + 1.076), (0.031, cy - 0.924)], 0.754, 0, DK
-        )
+        zstu_inlay(cy, 0.749)
         for x, y in [
             (7.117, 287.3),
             (-9.357, 280.9),

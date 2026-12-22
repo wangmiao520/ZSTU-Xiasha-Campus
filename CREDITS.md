@@ -12,6 +12,7 @@
 
 - [lettering.json](lettering.json) 含取自 [Noto Sans CJK SC Bold 2.004](https://github.com/notofonts/noto-cjk) 的部分字形轮廓，© 2014–2021 Adobe。[SIL Open Font License 1.1](NotoSans-OFL.txt)。
 - 看台校名采用独立绘制的座位点阵，见 [seats.json](seats.json)。南门题字、丝绸博物馆馆徽等参考校方照片重建。博物馆采用简体楷书表现，保留款识位置。
+- 世纪广场国旗前的红石圆台采用[浙江理工大学校徽](https://www.zstu.edu.cn/info/1052/1084.htm)中心图案。弧线和翼纹按石材嵌花重建。校徽等标志不在本项目的开放许可范围内。
 - 学校名称、校徽、题字及其他第三方标志仅用于呈现地点。本项目与浙江理工大学及参考影像制作者无隶属关系。
 
 ## 贴图、环境和扫描模型

@@ -93,6 +93,12 @@ class Snapshot:
             print("EXTRA_ATTR", obj.name, unknown, len(mesh.uv_layers))
         for key, value in surface(mesh).items():
             self.store[prefix + key] = value
+        # Store split shading per polygon loop. Edge indices are rebuilt by Blender and
+        # need not keep their original order when the file is opened on another machine.
+        if mesh.polygons:
+            sharp = arr(mesh.edges, "use_edge_sharp", dtype=bool)
+            if sharp.any():
+                self.store[prefix + "hard"] = np.packbits(sharp[arr(mesh.loops, "edge_index")])
         self.objs[obj.name] = dict(
             key=prefix,
             mesh=mesh.name,
@@ -167,6 +173,16 @@ def reset_mesh(obj, rec, raw):
     mesh.update(calc_edges=True)
     if key + "smooth" in raw:
         mesh.polygons.foreach_set("use_smooth", raw[key + "smooth"])
+        mesh.update()
+    if key + "hard" in raw:
+        # Associate each bit with its current edge through the stable polygon loop order.
+        refs = arr(mesh.loops, "edge_index")
+        flags = np.unpackbits(raw[key + "hard"], count=len(refs)).astype(bool)
+        values = np.zeros(len(mesh.edges), dtype=bool)
+        values[refs] = flags
+        if not np.array_equal(values[refs], flags):
+            raise ValueError("Conflicting edge flags in " + mesh.name)
+        mesh.edges.foreach_set("use_edge_sharp", values)
         mesh.update()
     if saved:
         name, action, blocks = saved
