@@ -2,6 +2,14 @@
 
 本项目为独立创作。校方地图、新闻和影像用于判断地点、尺度与构造，建筑轮廓、表面、座椅和局部建筑细节在 Blender 中重建。未经现场测量，室内空间与施工进度均为示意。
 
+## v1.1.0 实拍校订
+
+本次参考 2024 年 10 月的下沙校园航拍，按多个视角比对图书馆南北立面、浙理众创空间、教学楼、实验塔楼和中轴景观。建筑尺寸、屋面设备、窗帘和绿植分布含推定。参考影像仅用于观察，仓库未收录航拍、音频或视频截图。新增的六张预览均从三维场景渲染，机位与帧号见 [GALLERY.md](GALLERY.md)。
+
+草地材质复用本页列出的 Poly Haven [grass_ground](https://polyhaven.com/a/grass_ground) 与 [leafy_grass](https://polyhaven.com/a/leafy_grass)，并配合程序生成的草叶实例。沿用原有环境光与扫描素材。本次修改的范围和重建方法见 [FIELD-NOTES.md](FIELD-NOTES.md)。
+
+原创场景、材质节点和预览图按 [CC BY 4.0](MODEL-LICENSE.md) 开放，脚本按 [MIT](LICENSE) 开放。下列地图、字形和第三方素材各自适用原许可。
+
 ## 地图
 
 地图依据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，含[校区边界](https://www.openstreetmap.org/relation/9347234)。[Xiasha-OSM.geojson](Xiasha-OSM.geojson) 按 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/) 提供。工程中派生的地图数据沿用此许可。请在使用相关影像和数据时保留地图署名。
@@ -10,7 +18,8 @@
 
 ## 字形与标志
 
-- [lettering.json](lettering.json) 含取自 [Noto Sans CJK SC Bold 2.004](https://github.com/notofonts/noto-cjk) 的部分字形轮廓，© 2014–2021 Adobe。[SIL Open Font License 1.1](NotoSans-OFL.txt)。
+- [lettering.json](lettering.json) 和 [makers.json](makers.json) 中的常规字形轮廓取自 [Noto Sans CJK SC Bold 2.004](https://github.com/notofonts/noto-cjk)，© 2014–2021 Adobe。[SIL Open Font License 1.1](NotoSans-OFL.txt)。
+- [reliefs.json](reliefs.json) 中的图书馆馆名和理学院字牌按实景外轮廓重建。题字及标识的权利归各自权利人所有。
 - 看台校名采用独立绘制的座位点阵，见 [seats.json](seats.json)。南门题字、丝绸博物馆馆徽等参考校方照片重建。博物馆采用简体楷书表现，保留款识位置。
 - 世纪广场国旗前的红石圆台采用[浙江理工大学校徽](https://www.zstu.edu.cn/info/1052/1084.htm)中心图案。弧线和翼纹按石材嵌花重建。校徽等标志不在本项目的开放许可范围内。
 - 学校名称、校徽、题字及其他第三方标志仅用于呈现地点。本项目与浙江理工大学及参考影像制作者无隶属关系。

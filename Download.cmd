@@ -1,6 +1,6 @@
 @echo off
 setlocal
-rem MIT - wangmiao520 - Xiasha Campus v1.0.0
+rem MIT - wangmiao520 - Xiasha Campus v1.1.0
 set "helper=%~dp0download.py"
 set "bundled=%ProgramFiles%\Blender Foundation\Blender 4.4\4.4\python\bin\python.exe"
 if not exist "%helper%" (
