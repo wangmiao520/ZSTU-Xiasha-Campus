@@ -16,32 +16,32 @@ from threading import Lock
 import time
 from urllib.request import Request, urlopen
 
-BASE = "https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/download/v1.1.0/"
+BASE = "https://github.com/wangmiao520/ZSTU-Xiasha-Campus/releases/download/v1.2.0/"
 OUTPUT = "ZSTU-Xiasha.blend"
-SIZE = 480536378
-DIGEST = "0eb9c5b32ecc1be1874ef31dc2d103ba2fdf43ee12a4d890945433ef8f797aa6"
+SIZE = 489252535
+DIGEST = "70442113b36f277ced6855aacc1ad0712e75caa1f1364d17cedcbdfca2bbb03c"
 # Consecutive byte slices in file order.
 PARTS = (
-    ("ZSTU-Xiasha-v1.1.0.blend.001", 25165824, "aecee58c6dff6498b2a0081fe3343dd13ca8a93407cb9636b5a930c57bf7e678"),
-    ("ZSTU-Xiasha-v1.1.0.blend.002", 25165824, "d9db8cbb638c70a0086a3577cee966833dd9c1456e6a53f3f01c3925b94d0aa6"),
-    ("ZSTU-Xiasha-v1.1.0.blend.003", 25165824, "0de467b583fae4fcb13088cb9a7aab945edf6540eec2e9c0fc7b372c34490cb1"),
-    ("ZSTU-Xiasha-v1.1.0.blend.004", 25165824, "425d359d20ba313f7cc5097b03be4e47c6b19f8d339d8bd6d3839377db77d272"),
-    ("ZSTU-Xiasha-v1.1.0.blend.005", 25165824, "c080aaa2f3fa28f492dd5465525fddd52922cf07c53c802d7493566fb8b432c1"),
-    ("ZSTU-Xiasha-v1.1.0.blend.006", 25165824, "7b7dc3b47f557272348d1626ca39d4c6c549430a997662a6b8ebfb934cc203a6"),
-    ("ZSTU-Xiasha-v1.1.0.blend.007", 25165824, "d83cbe97f34c2e1598868e6b34820561cfb8c76ed545fe94b2257c22b02be49c"),
-    ("ZSTU-Xiasha-v1.1.0.blend.008", 25165824, "86d5ba823fdb6fb748c2354a169ab4e3ffe15b8fa1501f3ebe2b77e50c30d355"),
-    ("ZSTU-Xiasha-v1.1.0.blend.009", 25165824, "03791190e2fd6580dce2f3a7a8f6fcac37e4288a9dd820ed99cc0c35933a51be"),
-    ("ZSTU-Xiasha-v1.1.0.blend.010", 25165824, "bbfa45b2452c710d73dc7db23b32d4d7af4648f630d91f7cbcfcc0be3930d3f0"),
-    ("ZSTU-Xiasha-v1.1.0.blend.011", 25165824, "3dd408dfde7b9a5d644bc3eff80a80d39e5c8aa2e5135c63f278e12aa7142be0"),
-    ("ZSTU-Xiasha-v1.1.0.blend.012", 25165824, "51e26dd9653f0ff8cfe87fe5f54e2b07a0786c65bf5343ee411467beb6a10892"),
-    ("ZSTU-Xiasha-v1.1.0.blend.013", 25165824, "0776370893906da4b9d11a47d6cc4ab6fd9776c570742261d086a822501ce42c"),
-    ("ZSTU-Xiasha-v1.1.0.blend.014", 25165824, "0b3cb0c94d6745cd8c7a91299b624da4a8e7045550894ae475d2e104155da8b2"),
-    ("ZSTU-Xiasha-v1.1.0.blend.015", 25165824, "5cfe6af40244793106b3ea00737dcf1c01cf86d89b9762549bd721507d0e317d"),
-    ("ZSTU-Xiasha-v1.1.0.blend.016", 25165824, "d27f8a92d87a38ec8d33f3e0da7db11ea2222764731be801b3b3b555dd2488ad"),
-    ("ZSTU-Xiasha-v1.1.0.blend.017", 25165824, "d092c12d1326db52706631fd500d2ce4eae11d8672c2f419e0f7369920ab2cd3"),
-    ("ZSTU-Xiasha-v1.1.0.blend.018", 25165824, "c95b1b2268aedf7c063b0e3675038e5041788065f5b32890290f638841b63e8d"),
-    ("ZSTU-Xiasha-v1.1.0.blend.019", 25165824, "3d42525ac7084fb4950ae08792d6e91229094fc28f0919f0877a267f82fca5c0"),
-    ("ZSTU-Xiasha-v1.1.0.blend.020", 2385722, "063c8eb256990841353c298b077237cf6cdedbb9315739b5384313ad4e86b251"),
+    ("ZSTU-Xiasha-v1.2.0.blend.001", 25165824, "1d89e40ccab82eda0b9f2e760b8a8528473c7ae19a49a1e6e4fbc72a5cab402f"),
+    ("ZSTU-Xiasha-v1.2.0.blend.002", 25165824, "f9dc0fd29d93f6df0fa2f9bdc8eeb8be336fab5b2102d8511ebcb5de514b0d64"),
+    ("ZSTU-Xiasha-v1.2.0.blend.003", 25165824, "1917f408ef5591d33f74a905af9d968b3fece820601574301ba5f74d51103417"),
+    ("ZSTU-Xiasha-v1.2.0.blend.004", 25165824, "62a2b734c561f71ae646056efb6bee167275778f8b872e3af529dabc412066d1"),
+    ("ZSTU-Xiasha-v1.2.0.blend.005", 25165824, "7bd7e710628a4b0ec825c1b5ee37a6f5ab30f8034c241353bbd8e4bdb212f94f"),
+    ("ZSTU-Xiasha-v1.2.0.blend.006", 25165824, "cd71b77ee33e36e9ff1265a79e14e8a5db20c9cde8c45cf3eec5501b1d5a4f47"),
+    ("ZSTU-Xiasha-v1.2.0.blend.007", 25165824, "b803f85391097c5c48abe9bf80b5ba774738ae69742fe692635df65803b8662b"),
+    ("ZSTU-Xiasha-v1.2.0.blend.008", 25165824, "d5a1363b04e13f8e1991913380c9f22851200f55ed5c5bd2b41fa1d58e9ea35e"),
+    ("ZSTU-Xiasha-v1.2.0.blend.009", 25165824, "89dad2c0c0323fbd967c9a9acb04abb960e6fe808582e9f3548334090c81cf39"),
+    ("ZSTU-Xiasha-v1.2.0.blend.010", 25165824, "42240023bf3dcea5f4099f7d1a44dac4dbaad2707f275fb8c52183e2c7898060"),
+    ("ZSTU-Xiasha-v1.2.0.blend.011", 25165824, "ffcfbfdd563a618c0ccc503e825009b30f3ef80c4b956bd72fd4db77a7e10236"),
+    ("ZSTU-Xiasha-v1.2.0.blend.012", 25165824, "d9efbd8f76a801d62613c9324296451cea74f3d0c0809c351acbb4df3c372015"),
+    ("ZSTU-Xiasha-v1.2.0.blend.013", 25165824, "784c169718b0f31548260d75015dfbb7102fde8b6af92b369e62120e3e6a703a"),
+    ("ZSTU-Xiasha-v1.2.0.blend.014", 25165824, "2704775a88ef90a7cf5cacbb87eef23d6ec5b86c26289fd8b5c0449e68f21343"),
+    ("ZSTU-Xiasha-v1.2.0.blend.015", 25165824, "392fb6b93590bbd2c30050230b38a505b39a945e1425cbe1a4c62af67f3e2cac"),
+    ("ZSTU-Xiasha-v1.2.0.blend.016", 25165824, "abee934a442b8a9133b86211d1f537e1a2bfc97cc6d679c03f890e5e9ff72f64"),
+    ("ZSTU-Xiasha-v1.2.0.blend.017", 25165824, "74f0843190989c5789810ff3ba8e38cae7c7e577660f87afca527acc381bf1c5"),
+    ("ZSTU-Xiasha-v1.2.0.blend.018", 25165824, "6a375f23364d952c81159bd4197cfd6443dc256e52a286159c3fb0144bf59f5b"),
+    ("ZSTU-Xiasha-v1.2.0.blend.019", 25165824, "5ba68bd1a895c6385df41a3cf7d39e2436a7e883dbe54c658f2a99bee3f3edd9"),
+    ("ZSTU-Xiasha-v1.2.0.blend.020", 11101879, "e3209f8c896dddc0f181435d0b296907f2a36f1ebb2d4dea92baf370cfe8d528"),
 )
 
 
@@ -68,7 +68,7 @@ def get_part(name, size, digest, folder):
                 return read_part(src, size, digest)
         except (OSError, ValueError) as exc:
             raise RuntimeError(f"Check {path}: {exc}") from exc
-    request = Request(BASE + name, headers={"User-Agent": "ZSTU-Xiasha-Campus/1.1.0"})
+    request = Request(BASE + name, headers={"User-Agent": "ZSTU-Xiasha-Campus/1.2.0"})
     for attempt in range(4):
         try:
             with urlopen(request, timeout=90) as response:
@@ -147,7 +147,7 @@ def assemble(directory, folder=None, jobs=3):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Get the ZSTU Xiasha Blender scene (458 MiB).")
+    parser = argparse.ArgumentParser(description="Get the ZSTU Xiasha Blender scene (467 MiB).")
     parser.add_argument("--output", type=Path, default=Path.cwd(), metavar="DIR",
                         help="output directory (default: current directory)")
     parser.add_argument("--offline", action="store_true",
